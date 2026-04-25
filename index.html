@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>能量工厂防线</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 顶部状态栏 -->
+        <header class="status-bar">
+            <div class="status-item">
+                <span class="status-icon">💰</span>
+                <span class="status-label">金币</span>
+                <span class="status-value" id="gold">100</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">⚡</span>
+                <span class="status-label">能量</span>
+                <span class="status-value" id="energy">0</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">❤️</span>
+                <span class="status-label">核心血量</span>
+                <span class="status-value" id="health">100</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">🌊</span>
+                <span class="status-label">波次</span>
+                <span class="status-value" id="wave">0</span>
+            </div>
+            <button class="btn btn-start" id="startWave">开始下一波</button>
+        </header>
+
+        <!-- 左侧建筑面板 -->
+        <aside class="building-panel">
+            <h2 class="panel-title">建筑面板</h2>
+            
+            <div class="building-category">
+                <h3 class="category-title">能量设施</h3>
+                <div class="building-grid">
+                    <div class="building-card" data-building="generator">
+                        <div class="building-icon">🔋</div>
+                        <div class="building-info">
+                            <div class="building-name">发电机</div>
+                            <div class="building-cost">💰 50</div>
+                        </div>
+                    </div>
+                    <div class="building-card" data-building="conveyor">
+                        <div class="building-icon">➡️</div>
+                        <div class="building-info">
+                            <div class="building-name">传送带</div>
+                            <div class="building-cost">💰 20</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="building-category">
+                <h3 class="category-title">防御设施</h3>
+                <div class="building-grid">
+                    <div class="building-card" data-building="turret">
+                        <div class="building-icon">🔫</div>
+                        <div class="building-info">
+                            <div class="building-name">机枪塔</div>
+                            <div class="building-cost">💰 30</div>
+                        </div>
+                    </div>
+                    <div class="building-card" data-building="laser">
+                        <div class="building-icon">🔴</div>
+                        <div class="building-info">
+                            <div class="building-name">激光塔</div>
+                            <div class="building-cost">💰 80</div>
+                        </div>
+                    </div>
+                    <div class="building-card" data-building="missile">
+                        <div class="building-icon">🚀</div>
+                        <div class="building-info">
+                            <div class="building-name">导弹塔</div>
+                            <div class="building-cost">💰 120</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 游戏区域 -->
+        <main class="game-area">
+            <div class="grid-container" id="gameGrid"></div>
+            <div class="entities-container" id="entitiesContainer"></div>
+        </main>
+
+        <!-- 右侧详情面板 -->
+        <aside class="detail-panel" id="detailPanel">
+            <div class="panel-header">
+                <h2 class="panel-title">建筑详情</h2>
+                <button class="btn-close" id="closeDetail">×</button>
+            </div>
+            <div class="detail-content" id="detailContent">
+                <p class="no-selection">请选择一个建筑查看详情</p>
+            </div>
+            <div class="detail-actions" id="detailActions">
+                <button class="btn btn-upgrade" id="upgradeBtn">升级</button>
+                <button class="btn btn-demolish" id="demolishBtn">拆除</button>
+            </div>
+        </aside>
+
+        <!-- 游戏覆盖层 -->
+        <div class="game-overlay" id="gameOverlay">
+            <div class="overlay-content">
+                <h1 class="overlay-title">能量工厂防线</h1>
+                <p class="overlay-subtitle">建造你的防线，保护核心！</p>
+                <button class="btn btn-primary" id="startGame">开始游戏</button>
+            </div>
+        </div>
+
+        <!-- 胜利覆盖层 -->
+        <div class="game-overlay" id="victoryOverlay" style="display: none;">
+            <div class="overlay-content">
+                <h1 class="overlay-title">🎉 胜利！</h1>
+                <p class="overlay-subtitle">你成功保护了核心！</p>
+                <p class="overlay-stats" id="victoryStats"></p>
+                <button class="btn btn-primary" id="restartGame">重新开始</button>
+            </div>
+        </div>
+
+        <!-- 失败覆盖层 -->
+        <div class="game-overlay" id="defeatOverlay" style="display: none;">
+            <div class="overlay-content">
+                <h1 class="overlay-title">💀 核心被摧毁</h1>
+                <p class="overlay-subtitle">你的防线失守了...</p>
+                <p class="overlay-stats" id="defeatStats"></p>
+                <button class="btn btn-primary" id="restartGame2">重新开始</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

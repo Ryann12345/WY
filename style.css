@@ -1,0 +1,672 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #0a0e17;
+    --bg-secondary: #0f1520;
+    --bg-tertiary: #151d2a;
+    --accent-cyan: #00d4ff;
+    --accent-blue: #0066ff;
+    --accent-green: #00ff88;
+    --accent-red: #ff3366;
+    --accent-yellow: #ffcc00;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --grid-size: 50px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-primary);
+    color: #e0e6ed;
+    overflow: hidden;
+    height: 100vh;
+}
+
+.game-container {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 280px 1fr 320px;
+    height: 100vh;
+    gap: 0;
+}
+
+/* 状态栏 */
+.status-bar {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background: linear-gradient(180deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.status-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(0, 212, 255, 0.3);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+}
+
+.status-icon {
+    font-size: 20px;
+}
+
+.status-label {
+    color: #8892a0;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.status-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-start {
+    background: linear-gradient(135deg, var(--accent-green) 0%, #00cc66 100%);
+    color: #000;
+    box-shadow: 0 4px 15px rgba(0, 255, 136, 0.4);
+}
+
+.btn-start:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 255, 136, 0.6);
+}
+
+.btn-start:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-blue) 100%);
+    color: #000;
+    font-size: 18px;
+    padding: 16px 40px;
+    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(0, 212, 255, 0.6);
+}
+
+.btn-upgrade {
+    background: linear-gradient(135deg, var(--accent-yellow) 0%, #ff9900 100%);
+    color: #000;
+}
+
+.btn-upgrade:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 204, 0, 0.5);
+}
+
+.btn-demolish {
+    background: linear-gradient(135deg, var(--accent-red) 0%, #cc2255 100%);
+    color: #fff;
+}
+
+.btn-demolish:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 51, 102, 0.5);
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    color: #8892a0;
+    font-size: 28px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.btn-close:hover {
+    color: var(--accent-cyan);
+    background: rgba(0, 212, 255, 0.1);
+}
+
+/* 建筑面板 */
+.building-panel {
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+    border-right: 1px solid var(--glass-border);
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.panel-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.building-category {
+    margin-bottom: 24px;
+}
+
+.category-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #8892a0;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.building-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.building-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.building-card:hover {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+.building-card.selected {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 25px rgba(0, 212, 255, 0.3);
+    background: rgba(0, 212, 255, 0.1);
+}
+
+.building-icon {
+    font-size: 32px;
+}
+
+.building-info {
+    text-align: center;
+}
+
+.building-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e6ed;
+}
+
+.building-cost {
+    font-size: 12px;
+    color: #8892a0;
+    margin-top: 4px;
+}
+
+/* 游戏区域 */
+.game-area {
+    position: relative;
+    background: radial-gradient(ellipse at center, #1a2332 0%, #0a0e17 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.grid-container {
+    display: grid;
+    gap: 2px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 2px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.grid-cell {
+    width: var(--grid-size);
+    height: var(--grid-size);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--glass-border);
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.grid-cell::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, transparent 0%, rgba(0, 212, 255, 0.05) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.grid-cell:hover::before {
+    opacity: 1;
+}
+
+.grid-cell:hover {
+    border-color: rgba(0, 212, 255, 0.5);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.2) inset;
+}
+
+.grid-cell.path {
+    background: rgba(255, 51, 102, 0.1);
+    border-color: rgba(255, 51, 102, 0.3);
+}
+
+.grid-cell.spawn {
+    background: rgba(255, 51, 102, 0.2);
+    border-color: var(--accent-red);
+    animation: pulse-red 2s infinite;
+}
+
+.grid-cell.core {
+    background: rgba(0, 212, 255, 0.2);
+    border-color: var(--accent-cyan);
+    animation: pulse-cyan 2s infinite;
+}
+
+.grid-cell.occupied {
+    cursor: default;
+}
+
+.grid-cell.has-building {
+    border-color: rgba(0, 212, 255, 0.5);
+    background: rgba(0, 212, 255, 0.05);
+}
+
+.grid-cell.selected-building {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+}
+
+/* 建筑样式 */
+.building {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    z-index: 1;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+    transition: all 0.3s ease;
+}
+
+.building.generator {
+    animation: generator-glow 2s infinite;
+}
+
+.building.turret, .building.laser, .building.missile {
+    animation: turret-pulse 1.5s infinite;
+}
+
+/* 详情面板 */
+.detail-panel {
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+    border-left: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    position: absolute;
+    right: 0;
+    top: 73px;
+    bottom: 0;
+    width: 320px;
+    z-index: 10;
+}
+
+.detail-panel.visible {
+    transform: translateX(0);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.detail-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.no-selection {
+    color: #8892a0;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.building-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.detail-icon {
+    font-size: 64px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.detail-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    text-align: center;
+}
+
+.detail-level {
+    font-size: 14px;
+    color: #8892a0;
+    text-align: center;
+    margin-top: 4px;
+}
+
+.detail-stats {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    color: #8892a0;
+    font-size: 14px;
+}
+
+.stat-value {
+    color: #e0e6ed;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.detail-actions {
+    display: flex;
+    gap: 12px;
+    padding: 20px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.detail-actions .btn {
+    flex: 1;
+}
+
+/* 游戏覆盖层 */
+.game-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.overlay-content {
+    text-align: center;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 60px 80px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 50px rgba(0, 212, 255, 0.2);
+}
+
+.overlay-title {
+    font-size: 48px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+    text-shadow: none;
+}
+
+.overlay-subtitle {
+    font-size: 18px;
+    color: #8892a0;
+    margin-bottom: 32px;
+}
+
+.overlay-stats {
+    font-size: 14px;
+    color: #8892a0;
+    margin-bottom: 32px;
+    line-height: 1.8;
+}
+
+/* 实体容器 */
+.entities-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.enemy {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all 0.1s linear;
+    z-index: 10;
+    box-shadow: 0 0 15px rgba(255, 51, 102, 0.5);
+}
+
+.enemy.health-bar {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.enemy.health-fill {
+    height: 100%;
+    background: var(--accent-red);
+    transition: width 0.2s ease;
+}
+
+.projectile {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 10px var(--accent-cyan);
+    z-index: 15;
+}
+
+.projectile.laser {
+    background: var(--accent-red);
+    box-shadow: 0 0 15px var(--accent-red);
+}
+
+.projectile.missile {
+    background: var(--accent-yellow);
+    box-shadow: 0 0 15px var(--accent-yellow);
+    width: 12px;
+    height: 12px;
+}
+
+/* 能量流动效果 */
+.energy-flow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.energy-flow.active {
+    opacity: 1;
+}
+
+.energy-flow::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.4), transparent);
+    animation: flow 1.5s infinite;
+}
+
+/* 动画 */
+@keyframes pulse-cyan {
+    0%, 100% {
+        box-shadow: 0 0 10px var(--accent-cyan);
+    }
+    50% {
+        box-shadow: 0 0 25px var(--accent-cyan), 0 0 50px rgba(0, 212, 255, 0.3);
+    }
+}
+
+@keyframes pulse-red {
+    0%, 100% {
+        box-shadow: 0 0 10px var(--accent-red);
+    }
+    50% {
+        box-shadow: 0 0 25px var(--accent-red), 0 0 50px rgba(255, 51, 102, 0.3);
+    }
+}
+
+@keyframes generator-glow {
+    0%, 100% {
+        filter: drop-shadow(0 0 5px rgba(0, 255, 136, 0.5));
+    }
+    50% {
+        filter: drop-shadow(0 0 15px rgba(0, 255, 136, 0.8));
+    }
+}
+
+@keyframes turret-pulse {
+    0%, 100% {
+        filter: drop-shadow(0 0 5px rgba(0, 212, 255, 0.5));
+    }
+    50% {
+        filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.7));
+    }
+}
+
+@keyframes flow {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 212, 255, 0.3);
+}
