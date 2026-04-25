@@ -584,7 +584,7 @@ class EnergyFactoryDefense {
             if (building.type === 'generator') {
                 generators.push({ building, key });
             }
-        };
+        });
         
         const visited = new Set();
         const queue = [...generators];
@@ -592,7 +592,7 @@ class EnergyFactoryDefense {
         generators.forEach(({ building, key }) => {
             visited.add(key);
             this.poweredBuildings.add(key);
-        };
+        });
         
         while (queue.length > 0) {
             const { building: current, key: currentKey } = queue.shift();
